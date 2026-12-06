@@ -1,5 +1,5 @@
 /* ==========================================================================
-   VOLIA — Cut Design System (Web)
+   VOLIA: Cut Design System (Web)
    Matched to DesignSystem/Cut/{CutTokens,CutShapes,CutStaticBackground}.swift
    ========================================================================== */
 
@@ -52,55 +52,33 @@
 }
 
 :root {
-  /* Palette — DS.Cut.Colors */
   --bg: #000000;
   --lime: #ccff00;
-  --lime-dim: #7c9a06;
   --lime-track: #2a2e12;
-  --teal: #60ced6;
-  --steel: #c4dae4;
-  --freeze: #7fc8f8;
-
   --text-primary: #ffffff;
   --text-secondary: #d4d4d8;
-  --text-tertiary: #8e8e93;
-
+  --text-tertiary: #a1a1aa;
   --ink: #0b0d00;
-  --ink-secondary: rgba(11, 13, 0, 0.74);
-  --ink-hairline: rgba(11, 13, 0, 0.2);
-
+  --ink-secondary: rgba(11, 13, 0, 0.78);
   --panel: #18181b;
-  --panel-control: #2e2e33;
-  --dark-field: #161616;
-  --surface-base: #1c1c1f;
-
   --hairline: rgba(255, 255, 255, 0.15);
   --hairline-strong: rgba(255, 255, 255, 0.4);
   --segment-track: rgba(255, 255, 255, 0.22);
-  --control-fill: rgba(120, 120, 128, 0.3);
 
-  /* Static background — DS.Cut.Static */
   --grain-opacity: 0.09;
   --glow-opacity: 0.10;
-  --bottom-glow-opacity: 0.14;
 
-  /* Geometry — DS.Cut.Metrics */
   --gutter: clamp(20px, 4vw, 32px);
   --field-cut: clamp(44px, 7vw, 96px);
-  --card-cut: 30px;
+  --card-cut: 28px;
   --pill-height: 54px;
-  --max-width: 1140px;
+  --max-width: 1100px;
 
-  /* Typography — DS.Cut.Typography */
   --font-display: "Barlow Condensed", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: "Barlow Semi Condensed", -apple-system, BlinkMacSystemFont, sans-serif;
-
-  /* Motion — DS.Motion */
   --ease-replace: 180ms ease-in-out;
-  --ease-settle: 340ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Reset */
 *,
 *::before,
 *::after {
@@ -137,19 +115,13 @@ a {
   text-decoration: none;
 }
 
-button {
-  font: inherit;
-  color: inherit;
-  cursor: pointer;
-}
-
 :focus-visible {
   outline: 2px solid var(--lime);
   outline-offset: 3px;
 }
 
 /* ==========================================================================
-   CutStaticBackground — exact black + radial field glow + 1pt tiled grain
+   CutStaticBackground: pure black + radial lime glow + 1pt tiled grain
    ========================================================================== */
 
 .static-bg {
@@ -197,10 +169,10 @@ button {
   }
 }
 
-/* Page wrapper above static background */
 .page {
   position: relative;
   z-index: 1;
+  overflow-x: clip;
 }
 
 .container {
@@ -211,7 +183,7 @@ button {
 }
 
 /* ==========================================================================
-   Typography Utilities
+   Typography & Cut Geometry
    ========================================================================== */
 
 .cut-hero {
@@ -223,29 +195,14 @@ button {
   margin: 0;
 }
 
-.cut-numeral {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  line-height: 0.9;
-  letter-spacing: -0.01em;
-}
-
 .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-body);
+  display: inline-block;
   font-weight: 600;
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--lime);
 }
-
-/* ==========================================================================
-   Cut Geometry — 45° chamfered corners & slanted segments
-   ========================================================================== */
 
 .cut-corner {
   clip-path: polygon(
@@ -257,20 +214,10 @@ button {
   );
 }
 
-.cut-corner--tl {
-  clip-path: polygon(
-    var(--cut, var(--card-cut)) 0,
-    100% 0,
-    100% 100%,
-    0 100%,
-    0 var(--cut, var(--card-cut))
-  );
-}
-
 .slanted-bar {
   display: flex;
   gap: 6px;
-  align-items: center;
+  max-width: 240px;
 }
 
 .slanted-seg {
@@ -279,7 +226,6 @@ button {
   flex: 1;
   background: var(--segment-track);
   clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
-  transition: background-color var(--ease-replace);
 }
 
 .slanted-seg--lime {
@@ -290,16 +236,8 @@ button {
   background: var(--text-primary);
 }
 
-.slanted-seg--ink {
-  background: var(--ink);
-}
-
-.slanted-seg--ink-track {
-  background: var(--ink-hairline);
-}
-
 /* ==========================================================================
-   Buttons (Pills — DS.Cut)
+   Buttons
    ========================================================================== */
 
 .btn {
@@ -313,11 +251,11 @@ button {
   border: 1px solid transparent;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.35rem;
+  font-size: 1.32rem;
   letter-spacing: 0.02em;
   text-transform: uppercase;
   white-space: nowrap;
-  transition: transform var(--ease-replace), background-color var(--ease-replace), border-color var(--ease-replace), opacity var(--ease-replace);
+  transition: transform var(--ease-replace), background-color var(--ease-replace), border-color var(--ease-replace);
 }
 
 .btn:active {
@@ -381,7 +319,7 @@ button {
 }
 
 .nav.is-scrolled {
-  background: rgba(0, 0, 0, 0.82);
+  background: rgba(0, 0, 0, 0.85);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom-color: var(--hairline);
@@ -392,13 +330,13 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  height: 74px;
+  height: 72px;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
+  gap: 10px;
 }
 
 .brand__mark {
@@ -419,7 +357,7 @@ button {
 .nav__links {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 24px;
 }
 
 .nav__link {
@@ -438,26 +376,25 @@ button {
    ========================================================================== */
 
 .hero {
-  padding: clamp(32px, 5vw, 68px) 0 clamp(56px, 7vw, 96px);
+  padding: clamp(28px, 5vw, 60px) 0 clamp(56px, 7vw, 88px);
 }
 
 .hero__grid {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: clamp(36px, 5vw, 72px);
+  gap: clamp(32px, 5vw, 68px);
   align-items: center;
 }
 
 .hero__copy {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 20px;
 }
 
 .hero__title {
-  font-size: clamp(3.9rem, 8.2vw, 6.75rem);
-  line-height: 0.84;
-  letter-spacing: -0.015em;
+  font-size: clamp(3.6rem, 7.6vw, 6.1rem);
+  line-height: 0.85;
 }
 
 .hero__title-accent {
@@ -466,8 +403,8 @@ button {
 
 .hero__lead {
   margin: 0;
-  max-width: 48ch;
-  font-size: 1.12rem;
+  max-width: 46ch;
+  font-size: 1.14rem;
   color: var(--text-secondary);
   line-height: 1.55;
 }
@@ -480,54 +417,52 @@ button {
   padding-top: 4px;
 }
 
-.hero__meta {
+.proof-list {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 20px;
-  padding-top: 8px;
+  gap: 10px 22px;
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 16px 0 0;
   border-top: 1px solid var(--hairline);
-  font-size: 0.9rem;
+  font-size: 0.94rem;
   font-weight: 500;
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
 }
 
-.hero__meta-item {
+.proof-list li {
   display: inline-flex;
   align-items: center;
   gap: 8px;
 }
 
-.hero__meta-dot {
+.proof-dot {
   width: 6px;
   height: 6px;
   background: var(--lime);
   transform: rotate(45deg);
+  flex-shrink: 0;
 }
 
-/* Hero Visual — Lime Cut Field + iPhone Device */
 .hero__stage {
-  position: relative;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 18px;
+  justify-content: center;
 }
 
 .hero__field-wrap {
   position: relative;
   width: 100%;
-  max-width: 400px;
+  max-width: 390px;
   display: flex;
   justify-content: center;
-  padding: 20px 20px 0;
+  padding: 18px 18px 0;
 }
 
 .hero__lime-backdrop {
   position: absolute;
   inset: 44px 0 28px 0;
   background: var(--lime);
-  --cut: 76px;
+  --cut: 72px;
   z-index: 0;
 }
 
@@ -543,351 +478,193 @@ button {
   pointer-events: none;
 }
 
+/* ==========================================================================
+   iPhone Device Frame
+   ========================================================================== */
+
 .device {
   position: relative;
   z-index: 1;
-  width: min(296px, 78vw);
-  aspect-ratio: 1206 / 2622;
-  padding: 9px;
-  border-radius: 44px;
+  width: min(286px, 76vw);
+  aspect-ratio: 506 / 1100;
+  padding: 8px;
+  border-radius: 42px;
   background: #0d0d0f;
   border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow:
-    0 28px 70px rgba(0, 0, 0, 0.85),
-    0 0 0 1px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.82);
 }
 
 .device__screen {
-  position: relative;
   width: 100%;
   height: 100%;
-  border-radius: 36px;
+  border-radius: 35px;
   overflow: hidden;
-  background: #000;
+  background: #000000;
 }
 
-.device__img {
-  position: absolute;
-  inset: 0;
+.device__screen img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0;
-  transition: opacity var(--ease-replace);
-}
-
-.device__img.is-active {
-  opacity: 1;
-}
-
-/* Segmented Screen Switcher */
-.switcher {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px;
-  border-radius: 999px;
-  background: var(--panel);
-  border: 1px solid var(--hairline);
-}
-
-.switcher__btn {
-  padding: 7px 16px;
-  border-radius: 999px;
-  border: 0;
-  background: transparent;
-  color: var(--text-secondary);
-  font-weight: 600;
-  font-size: 0.88rem;
-  transition: background-color var(--ease-replace), color var(--ease-replace);
-}
-
-.switcher__btn:hover {
-  color: var(--text-primary);
-}
-
-.switcher__btn[aria-selected="true"] {
-  background: var(--lime);
-  color: var(--ink);
 }
 
 /* ==========================================================================
-   Stats Strip
+   Feature Sections (Alternating Split Rows)
    ========================================================================== */
 
-.stats {
+.band {
   border-top: 1px solid var(--hairline);
-  border-bottom: 1px solid var(--hairline);
-  padding: 36px 0;
+  padding: clamp(56px, 7vw, 96px) 0;
 }
 
-.stats__grid {
+.split {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(32px, 5vw, 68px);
+  align-items: center;
 }
 
-.stat {
+.split--reverse .split__media {
+  order: -1;
+}
+
+.split__copy {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 16px;
 }
 
-.stat__value {
-  font-size: clamp(2.4rem, 4vw, 3.25rem);
-  color: var(--text-primary);
-}
-
-.stat__value--lime {
-  color: var(--lime);
-}
-
-.stat__label {
-  font-size: 0.92rem;
-  font-weight: 500;
-  color: var(--text-tertiary);
-}
-
-/* ==========================================================================
-   Section Headers
-   ========================================================================== */
-
-.section {
-  padding: clamp(64px, 8vw, 108px) 0;
-}
-
-.section__head {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  margin-bottom: clamp(32px, 4vw, 48px);
-  max-width: 660px;
-}
-
-.section__title {
-  font-size: clamp(2.6rem, 5.2vw, 4.1rem);
+.split__title {
+  font-size: clamp(2.5rem, 5vw, 3.85rem);
   line-height: 0.88;
 }
 
-.section__sub {
+.split__body {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: 1.04rem;
+  color: var(--text-secondary);
+  line-height: 1.56;
+  max-width: 50ch;
+}
+
+.split__note {
+  margin: 4px 0 0;
+  font-size: 0.92rem;
+  color: var(--text-tertiary);
+}
+
+.split__media {
+  display: flex;
+  justify-content: center;
+}
+
+.detail-list {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.detail-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 0.97rem;
   color: var(--text-secondary);
 }
 
+.detail-list strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.detail-list__tag {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--lime);
+  white-space: nowrap;
+}
+
 /* ==========================================================================
-   Feature Cards (Cut Cards)
+   Card Grids (Ecosystem + Price/Privacy)
    ========================================================================== */
 
-.features__grid {
+.section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 620px;
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.card-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
 
-.feature-card {
-  position: relative;
+.card-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cut-card {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  padding: 28px 28px 34px;
+  gap: 12px;
+  padding: 26px 26px 32px;
   background: var(--panel);
   border-top: 1px solid var(--hairline);
   --cut: var(--card-cut);
-  transition: transform var(--ease-settle), background-color var(--ease-replace);
 }
 
-.feature-card:hover {
-  background: #1f1f24;
-  transform: translateY(-2px);
-}
-
-.feature-card__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.feature-card__tag {
+.cut-card__label {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1rem;
+  font-size: 0.98rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--lime);
 }
 
-.feature-card__num {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 1.1rem;
-  color: var(--text-tertiary);
-  font-variant-numeric: tabular-nums;
-}
-
-.feature-card__title {
-  font-size: 2rem;
+.cut-card__title {
+  font-size: 1.85rem;
   line-height: 0.92;
 }
 
-.feature-card__body {
+.cut-card__body {
   margin: 0;
-  font-size: 0.98rem;
+  font-size: 0.97rem;
   color: var(--text-secondary);
-  line-height: 1.52;
+  line-height: 1.54;
 }
 
-.feature-card__visual {
-  margin-top: auto;
-  padding-top: 10px;
-}
-
-/* ==========================================================================
-   Your Bar / Rack Rooms Showcase
-   ========================================================================== */
-
-.bar-section {
-  border-top: 1px solid var(--hairline);
-}
-
-.bar-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
-  gap: clamp(32px, 5vw, 68px);
-  align-items: center;
-}
-
-.room-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 24px 0 28px;
-}
-
-.room-pill {
-  padding: 9px 18px;
-  border-radius: 999px;
-  border: 1px solid var(--hairline-strong);
-  background: transparent;
-  color: var(--text-secondary);
-  font-weight: 600;
-  font-size: 0.92rem;
-  transition: background-color var(--ease-replace), color var(--ease-replace), border-color var(--ease-replace);
-}
-
-.room-pill:hover {
-  border-color: var(--text-primary);
-  color: var(--text-primary);
-}
-
-.room-pill[aria-selected="true"] {
-  background: var(--lime);
-  border-color: var(--lime);
-  color: var(--ink);
-}
-
-.milestone-list {
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid var(--hairline);
-}
-
-.milestone-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--hairline);
-}
-
-.milestone-row__label {
-  font-weight: 600;
-  font-size: 1rem;
-  color: var(--text-primary);
-}
-
-.milestone-row__detail {
-  font-size: 0.92rem;
-  color: var(--text-tertiary);
-}
-
-.milestone-row__plate {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 1.5rem;
+.inline-link {
   color: var(--lime);
-  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-/* V-Mark Dual Goal Card */
-.vmark-card {
-  margin-top: 24px;
-  padding: 20px 22px;
-  background: var(--panel);
-  border-top: 1px solid var(--hairline);
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  --cut: 22px;
-}
-
-.vmark-card__svg {
-  width: 66px;
-  flex-shrink: 0;
-}
-
-.vmark-card__title {
-  font-weight: 700;
-  font-size: 1rem;
-  margin: 0 0 2px;
-}
-
-.vmark-card__sub {
-  margin: 0;
-  font-size: 0.9rem;
-  color: var(--text-tertiary);
-}
-
-.bar-stage {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-}
-
-.bar-stage__glow {
-  position: absolute;
-  width: 360px;
-  height: 360px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(96, 206, 214, 0.16) 0%, transparent 70%);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.bar-stage__caption {
-  font-size: 0.88rem;
-  font-weight: 500;
-  color: var(--text-tertiary);
-  text-align: center;
+.inline-link:hover {
+  color: #daff42;
 }
 
 /* ==========================================================================
-   Closing CTA — Signature Lime Cut Field
+   Closing CTA: Signature Lime Cut Field
    ========================================================================== */
 
-.cta-section {
-  padding: clamp(40px, 6vw, 72px) 0 clamp(68px, 8vw, 108px);
+.cta-band {
+  padding: clamp(36px, 5vw, 64px) 0 clamp(64px, 8vw, 96px);
 }
 
 .cta-field {
   position: relative;
   background: var(--lime);
   color: var(--ink);
-  padding: clamp(36px, 6vw, 68px) clamp(28px, 5vw, 64px);
+  padding: clamp(36px, 6vw, 64px) clamp(26px, 5vw, 56px);
   --cut: var(--field-cut);
   overflow: hidden;
 }
@@ -911,18 +688,18 @@ button {
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 28px;
+  gap: 24px;
 }
 
 .cta-field__copy {
-  max-width: 600px;
+  max-width: 580px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .cta-field__title {
-  font-size: clamp(2.9rem, 6.2vw, 5rem);
+  font-size: clamp(2.8rem, 6vw, 4.7rem);
   line-height: 0.85;
   color: var(--ink);
 }
@@ -936,9 +713,9 @@ button {
 
 .cta-field__vmark {
   position: absolute;
-  right: 48px;
-  top: -18px;
-  width: 210px;
+  right: 44px;
+  top: -16px;
+  width: 200px;
   opacity: 0.09;
   pointer-events: none;
 }
@@ -949,7 +726,7 @@ button {
 
 .footer {
   border-top: 1px solid var(--hairline);
-  padding: 36px 0 48px;
+  padding: 32px 0 44px;
 }
 
 .footer__inner {
@@ -957,7 +734,7 @@ button {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 18px;
 }
 
 .footer__links {
@@ -980,7 +757,7 @@ button {
 }
 
 /* ==========================================================================
-   Privacy / Legal Document Layout
+   Privacy Page
    ========================================================================== */
 
 .legal {
@@ -988,36 +765,36 @@ button {
 }
 
 .legal__wrap {
-  max-width: 760px;
+  max-width: 740px;
 }
 
 .legal__title {
-  font-size: clamp(2.8rem, 6vw, 4.4rem);
+  font-size: clamp(2.8rem, 6vw, 4.2rem);
   margin-bottom: 12px;
 }
 
 .legal__meta {
   font-size: 0.92rem;
   color: var(--text-tertiary);
-  margin-bottom: 36px;
-  padding-bottom: 24px;
+  margin-bottom: 32px;
+  padding-bottom: 20px;
   border-bottom: 1px solid var(--hairline);
 }
 
 .legal h2 {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.9rem;
+  font-size: 1.85rem;
   text-transform: uppercase;
   letter-spacing: 0.01em;
-  margin: 40px 0 12px;
+  margin: 36px 0 12px;
   color: var(--lime);
 }
 
 .legal h3 {
   font-size: 1.05rem;
   font-weight: 700;
-  margin: 22px 0 8px;
+  margin: 20px 0 8px;
   color: var(--text-primary);
 }
 
@@ -1027,8 +804,7 @@ button {
   line-height: 1.65;
 }
 
-.legal ul,
-.legal ol {
+.legal ul {
   padding-left: 20px;
 }
 
@@ -1043,28 +819,38 @@ button {
    Responsive
    ========================================================================== */
 
-@media (max-width: 920px) {
+@media (max-width: 900px) {
   .hero__grid,
-  .bar-grid {
+  .split,
+  .card-grid,
+  .card-grid--two {
     grid-template-columns: 1fr;
   }
 
-  .hero__stage {
-    order: 2;
-  }
-
-  .features__grid {
-    grid-template-columns: 1fr;
-  }
-
-  .stats__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .split--reverse .split__media {
+    order: 0;
   }
 }
 
 @media (max-width: 600px) {
   .nav__links .nav__link {
     display: none;
+  }
+
+  .hero__title {
+    font-size: clamp(2.9rem, 11.5vw, 3.7rem);
+  }
+
+  .btn {
+    padding: 0 20px;
+    font-size: 1.15rem;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .btn--compact {
+    padding: 0 16px;
+    font-size: 1rem;
   }
 
   .hero__actions {
@@ -1077,8 +863,8 @@ button {
   }
 
   .cta-field__vmark {
-    width: 140px;
-    right: 20px;
+    width: 130px;
+    right: 16px;
   }
 }
 

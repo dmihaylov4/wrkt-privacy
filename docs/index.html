@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VOLIA — Strength, Cardio &amp; Friends for iOS</title>
+  <meta name="description" content="Log sets in seconds, earn 3D plates on your bar, sync Apple Health and Watch, and battle friends across 22+ metrics. Completely free on iOS.">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://getvolia.app/">
+  <meta property="og:title" content="VOLIA — Strength, Cardio &amp; Friends for iOS">
+  <meta property="og:description" content="Log sets in seconds, earn 3D plates on your bar, and train with friends. Completely free on iOS.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://getvolia.app/">
+  <meta property="og:image" content="https://getvolia.app/assets/img/volia-logo.png">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- CutStaticBackground: pure black + radial lime glow + 1pt tiled grain -->
+  <div class="static-bg" aria-hidden="true">
+    <div class="static-bg__glow"></div>
+    <div class="static-bg__grain"></div>
+  </div>
+
+  <div class="page">
+    <!-- Top Navigation -->
+    <header class="nav" id="nav">
+      <div class="container nav__inner">
+        <a href="#top" class="brand" aria-label="VOLIA home">
+          <svg class="brand__mark" viewBox="132 285 758 457" fill="none" aria-hidden="true">
+            <polygon points="132,290 290,290 582,582 582,742 438,742 132,438" fill="#CCFF00"/>
+            <polygon points="735,285 890,285 890,437 735,592 582,592 582,437" fill="#CCFF00"/>
+          </svg>
+          <span class="brand__word">VOLIA</span>
+        </a>
+
+        <nav class="nav__links" aria-label="Primary">
+          <a class="nav__link" href="#features">Features</a>
+          <a class="nav__link" href="#your-bar">Your Bar</a>
+          <a class="nav__link" href="privacy.html">Privacy</a>
+          <a class="btn btn--lime btn--compact" href="https://apps.apple.com/app/id6754609707" target="_blank" rel="noopener">
+            Download
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container hero__grid">
+          <div class="hero__copy">
+            <div class="eyebrow">
+              <span>iOS &amp; Apple Watch</span>
+            </div>
+
+            <h1 class="cut-hero hero__title">
+              Every rep<br>
+              <span class="hero__title-accent">leaves a mark.</span>
+            </h1>
+
+            <p class="hero__lead">
+              A fast, focused training log built for lifters and runners. Track sets without friction, earn 3D plates on your virtual bar, and challenge friends — free with zero paywalls.
+            </p>
+
+            <div class="hero__actions">
+              <a class="btn btn--lime" href="https://apps.apple.com/app/id6754609707" target="_blank" rel="noopener">
+                <svg width="18" height="22" viewBox="0 0 18 22" fill="currentColor" aria-hidden="true">
+                  <path d="M14.94 11.63c-.02-2.25 1.84-3.34 1.92-3.39-1.05-1.53-2.68-1.74-3.26-1.76-1.39-.14-2.71.82-3.41.82-.71 0-1.8-.8-2.96-.78-1.52.02-2.93.89-3.71 2.25-1.59 2.75-.41 6.83 1.14 9.06.76 1.1 1.66 2.33 2.84 2.28 1.14-.05 1.57-.74 2.95-.74 1.38 0 1.77.74 2.97.71 1.23-.02 2.01-1.12 2.76-2.22.87-1.27 1.23-2.5 1.25-2.56-.03-.01-2.46-.95-2.49-3.67zM12.71 5.04c.63-.76 1.05-1.82.94-2.88-.91.04-2.01.61-2.66 1.37-.58.67-1.09 1.75-.95 2.78 1.01.08 2.04-.51 2.67-1.27z"/>
+                </svg>
+                Download on App Store
+              </a>
+              <a class="btn btn--outline" href="#features">Explore features</a>
+            </div>
+
+            <div class="hero__meta">
+              <span class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>100% free, all features unlocked</span>
+              <span class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>Apple Health &amp; Watch sync</span>
+              <span class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>Local-first privacy</span>
+            </div>
+          </div>
+
+          <div class="hero__stage">
+            <div class="hero__field-wrap">
+              <div class="hero__lime-backdrop cut-corner" aria-hidden="true"></div>
+              <div class="device">
+                <div class="device__screen">
+                  <img
+                    class="device__img is-active"
+                    src="assets/img/screen-logging.jpg"
+                    alt="VOLIA workout logging screen showing Bench Press sets, smart +2.5 kg suggestion, and slanted set progress"
+                    data-hero-screen="logging"
+                    width="506"
+                    height="1100"
+                  >
+                  <img
+                    class="device__img"
+                    src="assets/img/screen-bar.jpg"
+                    alt="VOLIA Your Bar 3D rack room showing earned 5 kg Cast Iron plate"
+                    data-hero-screen="bar"
+                    loading="lazy"
+                    width="506"
+                    height="1100"
+                  >
+                  <img
+                    class="device__img"
+                    src="assets/img/screen-plan.jpg"
+                    alt="VOLIA monthly training calendar and weekly plan view"
+                    data-hero-screen="plan"
+                    loading="lazy"
+                    width="506"
+                    height="1100"
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="switcher" role="tablist" aria-label="App preview screens">
+              <button class="switcher__btn" type="button" role="tab" aria-selected="true" data-screen-btn="logging">Log Set</button>
+              <button class="switcher__btn" type="button" role="tab" aria-selected="false" data-screen-btn="bar">Your Bar</button>
+              <button class="switcher__btn" type="button" role="tab" aria-selected="false" data-screen-btn="plan">Plan</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Metrics Strip -->
+      <section class="stats" aria-label="Key numbers">
+        <div class="container stats__grid">
+          <div class="stat">
+            <span class="cut-numeral stat__value">3,000+</span>
+            <span class="stat__label">Exercises with demos &amp; muscle mapping</span>
+          </div>
+          <div class="stat">
+            <span class="cut-numeral stat__value">22+</span>
+            <span class="stat__label">Head-to-head battle &amp; challenge metrics</span>
+          </div>
+          <div class="stat">
+            <span class="cut-numeral stat__value stat__value--lime">$0</span>
+            <span class="stat__label">No subscriptions, no paywalls, no ads</span>
+          </div>
+          <div class="stat">
+            <span class="cut-numeral stat__value">iOS</span>
+            <span class="stat__label">Live Activities, Widgets &amp; Apple Watch</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Core Features -->
+      <section class="section" id="features">
+        <div class="container">
+          <div class="section__head">
+            <span class="eyebrow">Built for the gym floor</span>
+            <h2 class="cut-hero section__title">Zero clutter between sets.</h2>
+            <p class="section__sub">
+              High-contrast type, 45-degree progress bars, and one-tap logging designed to stay readable under harsh gym lights.
+            </p>
+          </div>
+
+          <div class="features__grid">
+            <article class="feature-card cut-corner">
+              <div class="feature-card__top">
+                <span class="feature-card__tag">Train</span>
+                <span class="feature-card__num">01</span>
+              </div>
+              <h3 class="cut-hero feature-card__title">Log in seconds</h3>
+              <p class="feature-card__body">
+                Smart progression nudges when you're ready to add weight, automatic PR detection, supersets, and a Live Activity rest timer on your Lock Screen and Watch.
+              </p>
+              <div class="feature-card__visual" aria-hidden="true">
+                <div class="slanted-bar">
+                  <span class="slanted-seg slanted-seg--lime"></span>
+                  <span class="slanted-seg slanted-seg--lime"></span>
+                  <span class="slanted-seg slanted-seg--white"></span>
+                  <span class="slanted-seg"></span>
+                </div>
+              </div>
+            </article>
+
+            <article class="feature-card cut-corner">
+              <div class="feature-card__top">
+                <span class="feature-card__tag">Cardio &amp; Plan</span>
+                <span class="feature-card__num">02</span>
+              </div>
+              <h3 class="cut-hero feature-card__title">Strength meets endurance</h3>
+              <p class="feature-card__body">
+                Sync runs, rides, and heart-rate zones straight from Apple Health. Track weekly strength and cardio goals together on one calendar with streak freeze days.
+              </p>
+              <div class="feature-card__visual" aria-hidden="true">
+                <div class="slanted-bar">
+                  <span class="slanted-seg slanted-seg--lime"></span>
+                  <span class="slanted-seg slanted-seg--lime"></span>
+                  <span class="slanted-seg slanted-seg--lime"></span>
+                  <span class="slanted-seg slanted-seg--white"></span>
+                </div>
+              </div>
+            </article>
+
+            <article class="feature-card cut-corner">
+              <div class="feature-card__top">
+                <span class="feature-card__tag">Social</span>
+                <span class="feature-card__num">03</span>
+              </div>
+              <h3 class="cut-hero feature-card__title">Never train alone</h3>
+              <p class="feature-card__body">
+                Optional social feed, virtual runs, and real-time friend battles across volume, consistency, PRs, and distance. Keep everything private or bring your crew.
+              </p>
+              <div class="feature-card__visual" aria-hidden="true">
+                <div class="slanted-bar">
+                  <span class="slanted-seg slanted-seg--lime"></span>
+                  <span class="slanted-seg slanted-seg--white"></span>
+                  <span class="slanted-seg"></span>
+                  <span class="slanted-seg"></span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Your Bar / 3D Rack Rooms Showcase -->
+      <section class="section bar-section" id="your-bar">
+        <div class="container bar-grid">
+          <div>
+            <span class="eyebrow">Your Bar</span>
+            <h2 class="cut-hero section__title">What do five workouts weigh?</h2>
+            <p class="section__sub">
+              Every training milestone earns a real 3D plate you can load onto your own virtual barbell — and unlocks new rooms as your streak grows.
+            </p>
+
+            <div class="room-pills" role="tablist" aria-label="Rack rooms">
+              <button class="room-pill" type="button" role="tab" aria-selected="true" data-room-btn="night-deck">Night Deck</button>
+              <button class="room-pill" type="button" role="tab" aria-selected="false" data-room-btn="golden-rooftop">Golden Rooftop</button>
+              <button class="room-pill" type="button" role="tab" aria-selected="false" data-room-btn="snowline-cabin">Snowline Cabin</button>
+            </div>
+
+            <div class="milestone-list">
+              <div class="milestone-row">
+                <div>
+                  <div class="milestone-row__label">First 5 strength workouts</div>
+                  <div class="milestone-row__detail">Unlocks Night Deck &amp; Cast Iron plate</div>
+                </div>
+                <span class="milestone-row__plate">5 KG</span>
+              </div>
+              <div class="milestone-row">
+                <div>
+                  <div class="milestone-row__label">Consistent weekly streaks</div>
+                  <div class="milestone-row__detail">Earn Competition &amp; Gold plates</div>
+                </div>
+                <span class="milestone-row__plate">20 KG</span>
+              </div>
+              <div class="milestone-row">
+                <div>
+                  <div class="milestone-row__label">Annual milestones</div>
+                  <div class="milestone-row__detail">Year-in-Review custom engraved plates</div>
+                </div>
+                <span class="milestone-row__plate">25 KG</span>
+              </div>
+            </div>
+
+            <div class="vmark-card cut-corner">
+              <svg class="vmark-card__svg" viewBox="132 285 758 457" fill="none" aria-hidden="true">
+                <!-- Track -->
+                <polygon points="132,290 290,290 582,582 582,742 438,742 132,438" fill="#2A2E12"/>
+                <polygon points="735,285 890,285 890,437 735,592 582,592 582,437" fill="#2A2E12"/>
+                <!-- Filled left arm (Strength) + partial right arm (Cardio) -->
+                <polygon points="132,290 290,290 582,582 582,742 438,742 132,438" fill="#CCFF00"/>
+                <clipPath id="cardio-arm-clip">
+                  <rect x="582" y="410" width="308" height="182"/>
+                </clipPath>
+                <polygon points="735,285 890,285 890,437 735,592 582,592 582,437" fill="#CCFF00" clip-path="url(#cardio-arm-clip)"/>
+              </svg>
+              <div>
+                <p class="vmark-card__title">One mark, both sides of fitness</p>
+                <p class="vmark-card__sub">The left arm fills with weekly strength. The right arm fills with cardio. Live on your Home Screen widget.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bar-stage">
+            <div class="bar-stage__glow" aria-hidden="true"></div>
+            <div class="device">
+              <div class="device__screen">
+                <img
+                  class="device__img is-active"
+                  src="assets/img/screen-bar.jpg"
+                  alt="Night Deck 3D rack room with 5 kg Cast Iron plate"
+                  data-room-screen="night-deck"
+                  loading="lazy"
+                  width="506"
+                  height="1100"
+                >
+                <img
+                  class="device__img"
+                  src="assets/img/screen-rooftop.jpg"
+                  alt="Golden Rooftop 3D rack room at sunset"
+                  data-room-screen="golden-rooftop"
+                  loading="lazy"
+                  width="506"
+                  height="1100"
+                >
+                <img
+                  class="device__img"
+                  src="assets/img/screen-cabin.jpg"
+                  alt="Snowline Cabin 3D rack room in winter"
+                  data-room-screen="snowline-cabin"
+                  loading="lazy"
+                  width="506"
+                  height="1100"
+                >
+              </div>
+            </div>
+            <span class="bar-stage__caption" id="room-caption">Night Deck — Unlocked at 5 strength workouts</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Closing Lime Cut Field CTA -->
+      <section class="cta-section">
+        <div class="container">
+          <div class="cta-field cut-corner">
+            <svg class="cta-field__vmark" viewBox="132 285 758 457" fill="none" aria-hidden="true">
+              <polygon points="132,290 290,290 582,582 582,742 438,742 132,438" fill="#0B0D00"/>
+              <polygon points="735,285 890,285 890,437 735,592 582,592 582,437" fill="#0B0D00"/>
+            </svg>
+
+            <div class="cta-field__inner">
+              <div class="cta-field__copy">
+                <h2 class="cut-hero cta-field__title">Start your first workout.</h2>
+                <p class="cta-field__sub">
+                  Free on iPhone and Apple Watch. No account required to start logging.
+                </p>
+              </div>
+              <a class="btn btn--ink" href="https://apps.apple.com/app/id6754609707" target="_blank" rel="noopener">
+                Download VOLIA
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container footer__inner">
+        <a href="#top" class="brand" aria-label="VOLIA top">
+          <svg class="brand__mark" viewBox="132 285 758 457" fill="none" aria-hidden="true">
+            <polygon points="132,290 290,290 582,582 582,742 438,742 132,438" fill="#CCFF00"/>
+            <polygon points="735,285 890,285 890,437 735,592 582,592 582,437" fill="#CCFF00"/>
+          </svg>
+          <span class="brand__word">VOLIA</span>
+        </a>
+
+        <div class="footer__links">
+          <a href="https://apps.apple.com/app/id6754609707" target="_blank" rel="noopener">App Store</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="mailto:dimitar.g.mihaylov@icloud.com">Support</a>
+        </div>
+
+        <span class="footer__copy">&copy; 2026 VOLIA</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="main.js" defer></script>
+</body>
+</html>

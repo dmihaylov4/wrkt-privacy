@@ -1,386 +1,249 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VOLIA: Workout Tracker Where You Earn Your Plates</title>
-  <meta name="description" content="The strength workout tracker where you earn the plates on your bar. Log sets fast on iPhone. Free, no ads, no account needed.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Volia | The workout tracker where you earn your plates</title>
+  <meta name="description" content="Log strength workouts on iPhone. Earn engraved plates for your first lift, your personal records, and the weeks you come back. Free to train.">
   <meta name="theme-color" content="#000000">
   <link rel="canonical" href="https://getvolia.app/">
-  <meta property="og:title" content="VOLIA: Workout Tracker Where You Earn Your Plates">
-  <meta property="og:description" content="Log sets fast on iPhone, follow your own plan, and earn 3D plates for your bar. Free, no ads, no account needed.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://getvolia.app/">
+  <meta property="og:title" content="Volia | Earn your plates">
+  <meta property="og:description" content="A strength training log for iPhone. The plates on your virtual bar come from the work you put in.">
   <meta property="og:image" content="https://getvolia.app/assets/img/volia-logo.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="VOLIA: Workout Tracker Where You Earn Your Plates">
-  <meta name="twitter:description" content="Log sets fast on iPhone, follow your own plan, and earn 3D plates for your bar. Free, no ads, no account needed.">
-  <meta name="twitter:image" content="https://getvolia.app/assets/img/volia-logo.png">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" href="assets/fonts/BarlowCondensed-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="landing.css">
+  <link rel="stylesheet" href="workout.css">
+  <link rel="stylesheet" href="collection.css">
+  <link rel="stylesheet" href="plate-object.css">
+  <script defer src="plate-object.js"></script>
+  <script defer src="hero.js"></script>
+  <script defer src="main.js"></script>
+  <script defer src="workout.js"></script>
+  <script defer src="collection.js"></script>
 </head>
-<body>
-  <div class="static-bg" aria-hidden="true">
-    <div class="static-bg__glow"></div>
-    <div class="static-bg__grain"></div>
-  </div>
-
-  <div class="page">
-    <header class="nav" id="nav">
-      <div class="container nav__inner">
-        <a href="#top" class="brand" aria-label="VOLIA home">
-          <svg class="brand__mark" viewBox="132 285 758 457" fill="none" aria-hidden="true">
-            <polygon points="132,290 290,290 582,582 582,742 438,742 132,438" fill="#CCFF00"/>
-            <polygon points="735,285 890,285 890,437 735,592 582,592 582,437" fill="#CCFF00"/>
-          </svg>
-          <span class="brand__word">VOLIA</span>
-        </a>
-
-        <nav class="nav__links" aria-label="Primary">
-          <a class="nav__link" href="#logging">Logging</a>
-          <a class="nav__link" href="#plates">Plates</a>
-          <a class="nav__link" href="#friends">Friends</a>
-          <a class="nav__link" href="privacy.html">Privacy</a>
-          <a class="btn btn--lime btn--compact" href="https://apps.apple.com/app/id6754609707" target="_blank" rel="noopener">
-            Download
-          </a>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="v-mark" viewBox="132 285 758 457">
+      <path d="M132 290h158l292 292v160H438L132 438Zm603-5h155v152L735 592H582V437Z"/>
+    </symbol>
+    <symbol id="apple" viewBox="0 0 24 24">
+      <path d="M17.05 12.54c.03 3.38 2.96 4.5 2.99 4.51-.02.08-.47 1.61-1.54 3.19-.92 1.36-1.89 2.71-3.4 2.74-1.49.04-1.97-.88-3.68-.88-1.7 0-2.24.85-3.65.92-1.46.05-2.58-1.47-3.51-2.81-1.91-2.76-3.36-7.81-1.4-11.21.97-1.7 2.71-2.77 4.6-2.8 1.44-.03 2.81.97 3.69.97.88 0 2.52-1.21 4.25-1.03.73.03 2.77.3 4.08 2.22-.11.07-2.45 1.42-2.43 4.18zM14.28 4.36c.78-.95 1.31-2.28 1.16-3.6-1.12.05-2.48.74-3.29 1.68-.72.83-1.36 2.18-1.19 3.45 1.25.1 2.53-.64 3.32-1.53z"/>
+    </symbol>
+  </svg>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="masthead cut-surface">
+    <div class="wrap masthead-inner">
+      <a class="wordmark" href="#top" aria-label="Volia home"><svg aria-hidden="true"><use href="#v-mark"/></svg><img class="brand-lettering" src="assets/img/volia-wordmark.webp" width="300" height="99" alt=""></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#features">Training log</a>
+        <a href="#plates">The plates</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <details class="compact-nav">
+        <summary>Menu</summary>
+        <nav aria-label="Mobile navigation">
+          <a href="#features">Training log</a>
+          <a href="#plates">The plates</a>
+          <a href="#faq">FAQ</a>
         </nav>
-      </div>
-    </header>
+      </details>
+      <a class="mast-download" href="https://apps.apple.com/app/id6754609707"><svg aria-hidden="true"><use href="#apple"/></svg>Get the app</a>
+    </div>
+  </header>
 
-    <main id="top">
-      <!-- 1. Hero -->
-      <section class="hero">
-        <div class="container hero__grid">
-          <div class="hero__copy">
-            <span class="eyebrow">iPhone strength tracker</span>
-
-            <h1 class="cut-hero hero__title">
-              Your first workout<br>
-              <span class="hero__title-accent">earns a plate.</span>
-            </h1>
-
-            <p class="hero__lead">
-              The workout tracker where you earn the plates on your bar. Bring your own plan, log sets without clutter, and turn showing up into plates you can load and keep.
-            </p>
-
-            <div class="hero__actions">
-              <a class="btn btn--lime" href="https://apps.apple.com/app/id6754609707" target="_blank" rel="noopener">
-                <svg width="18" height="22" viewBox="0 0 18 22" fill="currentColor" aria-hidden="true">
-                  <path d="M14.94 11.63c-.02-2.25 1.84-3.34 1.92-3.39-1.05-1.53-2.68-1.74-3.26-1.76-1.39-.14-2.71.82-3.41.82-.71 0-1.8-.8-2.96-.78-1.52.02-2.93.89-3.71 2.25-1.59 2.75-.41 6.83 1.14 9.06.76 1.1 1.66 2.33 2.84 2.28 1.14-.05 1.57-.74 2.95-.74 1.38 0 1.77.74 2.97.71 1.23-.02 2.01-1.12 2.76-2.22.87-1.27 1.23-2.5 1.25-2.56-.03-.01-2.46-.95-2.49-3.67zM12.71 5.04c.63-.76 1.05-1.82.94-2.88-.91.04-2.01.61-2.66 1.37-.58.67-1.09 1.75-.95 2.78 1.01.08 2.04-.51 2.67-1.27z"/>
-                </svg>
-                Download on the App Store
-              </a>
-              <a class="btn btn--outline" href="#logging">How it works</a>
-            </div>
-
-            <ul class="proof-list">
-              <li><span class="proof-dot" aria-hidden="true"></span>No account needed</li>
-              <li><span class="proof-dot" aria-hidden="true"></span>Nothing locked</li>
-              <li><span class="proof-dot" aria-hidden="true"></span>No ads</li>
-            </ul>
+  <main id="content">
+    <section class="intro cut-surface" aria-labelledby="intro-title">
+      <div class="wrap intro-grid">
+        <div class="intro-copy">
+          <h1 id="intro-title"><span>Earn your</span><br><em>plates.</em></h1>
+          <div class="intro-actions">
+            <a class="store-button" href="https://apps.apple.com/app/id6754609707"><svg aria-hidden="true"><use href="#apple"/></svg>Download on the App Store</a>
           </div>
+        </div>
 
-          <div class="hero__stage">
-            <div class="hero__field-wrap">
-              <div class="hero__lime-backdrop cut-corner" aria-hidden="true"></div>
-              <div class="device">
-                <div class="device__screen">
-                  <img
-                    src="assets/img/hero-win-plate.jpg"
-                    alt="VOLIA workout complete screen showing a black 20 kg Competition plate with red flecks earned for a personal record"
-                    width="506"
-                    height="1100"
-                  >
+        <figure class="specimen" aria-label="The Competition plate and Volia running on iPhone">
+          <div class="specimen-field">
+            <div class="hero-phone">
+              <img class="hero-capture hero-capture--log" src="assets/img/workout-finished.webp" width="660" height="1434" alt="Volia’s completed workout screen showing 52 minutes, 9,180 kg lifted and 18 sets.">
+              <img class="hero-capture hero-capture--earned" src="assets/img/flecked-reward-screen.webp" width="660" height="1434" alt="The same workout earns a 20 kg Competition plate for a personal record." aria-hidden="true">
+            </div>
+            <a class="hero-award" data-inspect-plate="competition" href="assets/img/plate-competition.webp" aria-label="Inspect the 20 kg Competition plate">
+              <span class="hero-shadow" aria-hidden="true"></span>
+              <span class="hero-award__flight">
+                <span class="plate-object" data-material="competition">
+                  <img src="assets/img/plate-competition.webp" width="1000" height="1000" alt="" fetchpriority="high">
+                </span>
+              </span>
+            </a>
+          </div>
+          <button type="button" class="scene-toggle" hidden aria-label="Pause plate motion" title="Pause plate motion"><i aria-hidden="true"></i></button>
+        </figure>
+      </div>
+    </section>
+
+    <section class="workout" id="features" aria-labelledby="workout-title">
+      <div class="wrap">
+        <header class="workout__heading">
+          <h2 id="workout-title">Between sets.</h2>
+        </header>
+        <nav class="workout__switcher" aria-label="Choose an app screen">
+          <a href="#logging">Log sets</a>
+          <a href="#plan">Plan</a>
+          <a href="#progress">Balance</a>
+        </nav>
+        <div class="workout__spread">
+          <div class="workout__steps">
+            <article class="workout__step" id="logging" aria-labelledby="workout-log-title">
+              <div class="workout__text">
+                <h3 id="workout-log-title">85 kg. Six reps.</h3>
+                <p>Your last bench set is ready to repeat. Tap Log Set and the rest timer starts on your Lock Screen.</p>
+              </div>
+              <img class="workout__shot" src="assets/img/screen-setlog.jpg" alt="Bench Press log with 85 kg and six reps filled in for set three of four." width="506" height="1100" loading="lazy" decoding="async">
+            </article>
+            <article class="workout__step" id="plan" aria-labelledby="workout-plan-title">
+              <div class="workout__text">
+                <h3 id="workout-plan-title">Wednesday is upper body.</h3>
+                <p>Put your split on the calendar. Open Wednesday to find all six exercises ready.</p>
+              </div>
+              <img class="workout__shot" src="assets/img/screen-plan.jpg" alt="November training calendar with Wednesday the 11th selected and a six-exercise Upper Body workout ready to start." width="506" height="1100" loading="lazy" decoding="async">
+            </article>
+            <article class="workout__step" id="progress" aria-labelledby="workout-balance-title">
+              <div class="workout__text">
+                <h3 id="workout-balance-title">Nine days since calves.</h3>
+                <p>See when you last trained each muscle group and compare your push and pull totals.</p>
+              </div>
+              <img class="workout__shot" src="assets/img/screen-balance.jpg" alt="Balance shows 47% push, 53% pull, and nine days since calves were last trained." width="506" height="1100" loading="lazy" decoding="async">
+            </article>
+          </div>
+          <div class="workout__stage" aria-hidden="true">
+            <div class="workout__phone"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="plate-shelf cut-surface" id="plates" aria-labelledby="plate-shelf-title">
+      <div class="wrap">
+        <header class="plate-shelf__intro">
+          <h2 id="plate-shelf-title">Your plates.</h2>
+        </header>
+        <ul class="plate-shelf__list">
+          <li>
+            <a class="plate-specimen" data-material="competition" href="assets/img/plate-competition.webp" aria-label="Inspect the 20 kg Competition plate" data-description="Earned when you finish a workout with a personal record." data-engraving="PR">
+              <span class="plate-specimen__stage"><span class="plate-object" data-material="competition"><img src="assets/img/plate-competition.webp" alt="Black Competition plate with red flecks and the PR engraving" width="1000" height="1000" loading="lazy" decoding="async"></span></span>
+              <span class="plate-specimen__info">
+                <span class="plate-specimen__weight">20 kg</span>
+                <span class="plate-specimen__name">Competition</span>
+                <span class="plate-specimen__earned">A personal record</span>
+              </span>
+              <span class="plate-specimen__inspect" aria-hidden="true">+</span>
+            </a>
+          </li>
+          <li>
+            <a class="plate-specimen" data-material="rose-gold" href="assets/img/plate-rose-gold.webp" aria-label="Inspect the 25 kg Rose Gold plate" data-description="Earned on your 75th strength workout." data-engraving="75 workouts">
+              <span class="plate-specimen__stage"><span class="plate-object" data-material="rose-gold"><img src="assets/img/plate-rose-gold.webp" alt="Deep rose-colored VOLIA plate engraved with 75 workouts" width="850" height="850" loading="lazy" decoding="async"></span></span>
+              <span class="plate-specimen__info">
+                <span class="plate-specimen__weight">25 kg</span>
+                <span class="plate-specimen__name">Rose Gold</span>
+                <span class="plate-specimen__earned">75 strength workouts</span>
+              </span>
+              <span class="plate-specimen__inspect" aria-hidden="true">+</span>
+            </a>
+          </li>
+          <li>
+            <a class="plate-specimen" data-material="gold" href="assets/img/plate-gold.webp" aria-label="Inspect the 45 kg Gold plate" data-description="Earned for a 90-day streak." data-engraving="90-day streak">
+              <span class="plate-specimen__stage"><span class="plate-object" data-material="gold"><img src="assets/img/plate-gold.webp" alt="Brushed gold VOLIA plate with the 90-day streak engraving" width="850" height="850" loading="lazy" decoding="async"></span></span>
+              <span class="plate-specimen__info">
+                <span class="plate-specimen__weight">45 kg</span>
+                <span class="plate-specimen__name">Gold</span>
+                <span class="plate-specimen__earned">A 90-day streak</span>
+              </span>
+              <span class="plate-specimen__inspect" aria-hidden="true">+</span>
+            </a>
+          </li>
+        </ul>
+        <aside class="plate-friends" id="friends" aria-labelledby="plate-friends-title">
+          <video class="plate-friends__room" controls muted playsinline preload="none" poster="assets/img/flecked-rack-room.webp" width="552" height="1200" aria-label="A visit to Lena’s room in Volia showing the plates she’s earned">
+            <source src="assets/video/flecked-rack-room.mp4" type="video/mp4">
+          </video>
+          <div>
+            <h3 id="plate-friends-title">Visit a friend’s room.</h3>
+            <p>Tap a plate to see how they earned it.</p>
+          </div>
+        </aside>
+      </div>
+      <dialog class="plate-dialog cut-surface" aria-labelledby="plate-dialog-name" aria-describedby="plate-dialog-description">
+        <div class="plate-dialog__surface">
+          <header class="plate-dialog__header">
+            <button class="plate-dialog__close" type="button" autofocus>Close <span aria-hidden="true">×</span></button>
+          </header>
+          <div class="plate-dialog__layout">
+            <div class="plate-dialog__viewer">
+              <div class="plate-dialog__art" tabindex="0" role="group" aria-label="Rotate the plate" aria-describedby="plate-rotate-help">
+                <div class="plate-dialog__objectbox">
+                  <span class="plate-object" data-material="competition">
+                    <img src="assets/img/plate-competition.webp" alt="" width="1000" height="1000" draggable="false">
+                  </span>
+                </div>
+              </div>
+              <div class="plate-dialog__tools">
+                <p id="plate-rotate-help">Drag to rotate</p>
+                <div class="plate-dialog__turns" role="group" aria-label="Rotate plate">
+                  <button type="button" data-turn="-1" aria-label="Rotate plate left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6v5h-5M20 11a8 8 0 1 0-2 6.5"/></svg></button>
+                  <button type="button" data-turn="1" aria-label="Rotate plate right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6v5h-5M20 11a8 8 0 1 0-2 6.5"/></svg></button>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 2. Log sets fast -->
-      <section class="band" id="logging">
-        <div class="container split">
-          <div class="split__copy">
-            <span class="eyebrow">Log sets fast</span>
-            <h2 class="cut-hero split__title">Pre-filled. One tap. Back to the bar.</h2>
-            <p class="split__body">
-              Weights and reps carry over from your last session, so confirming a prepared set takes one tap. When you finish a set, the rest timer starts by itself and stays on your Lock Screen where you can pause, adjust, or skip it.
-            </p>
-            <p class="split__body">
-              After two sessions at the same weight with all working sets completed, VOLIA suggests when to add weight or a rep. Choose from 3,000+ exercises in the library.
-            </p>
-            <div class="slanted-bar" aria-hidden="true">
-              <span class="slanted-seg slanted-seg--lime"></span>
-              <span class="slanted-seg slanted-seg--lime"></span>
-              <span class="slanted-seg slanted-seg--white"></span>
-              <span class="slanted-seg"></span>
-            </div>
-          </div>
-
-          <div class="split__media">
-            <div class="device">
-              <div class="device__screen">
-                <img
-                  src="assets/img/screen-setlog.jpg"
-                  alt="VOLIA set logging screen for Bench Press showing 85 kg for 6 reps, slanted set progress, a 2.5 kg weight suggestion, and a 2:00 rest timer"
-                  loading="lazy"
-                  width="506"
-                  height="1100"
-                >
+            <div class="plate-dialog__body">
+              <div class="plate-dialog__details" aria-live="polite" aria-atomic="true">
+                <p class="plate-dialog__weight" data-dialog-weight></p>
+                <h3 id="plate-dialog-name"></h3>
+                <p id="plate-dialog-description"></p>
               </div>
+              <div class="plate-dialog__picks" role="group" aria-label="Choose a plate"></div>
             </div>
           </div>
         </div>
-      </section>
+      </dialog>
+    </section>
 
-      <!-- 3. Know what today is -->
-      <section class="band" id="plan">
-        <div class="container split split--reverse">
-          <div class="split__copy">
-            <span class="eyebrow">Know what today is</span>
-            <h2 class="cut-hero split__title">Your split on a real calendar.</h2>
-            <p class="split__body">
-              Build your own program on a week and month calendar using a custom split or a starting template like Push/Pull/Legs, Upper/Lower, Full Body, or Bro Split.
-            </p>
-            <p class="split__body">
-              Repeat any past workout with your previous weights ready to edit, or send your split to a friend; they can adjust it and start it on their own calendar, or save it for later.
-            </p>
-            <p class="split__note">
-              Sharing sends the repeating split (not a fixed multi-week calendar) via an in-app invite. Both people need a free account and must be friends in VOLIA.
-            </p>
-          </div>
-
-          <div class="split__media">
-            <div class="device">
-              <div class="device__screen">
-                <img
-                  src="assets/img/screen-plan.jpg"
-                  alt="VOLIA Plan tab showing a November 2026 month calendar and today's planned Upper Body workout with 6 exercises"
-                  loading="lazy"
-                  width="506"
-                  height="1100"
-                >
-              </div>
-            </div>
-          </div>
+    <section id="faq" class="questions" aria-labelledby="faq-title">
+      <div class="wrap questions-grid">
+        <div class="questions-intro">
+          <h2 id="faq-title">FAQ.</h2>
+          <a class="store-button" href="https://apps.apple.com/app/id6754609707"><svg aria-hidden="true"><use href="#apple"/></svg>Get Volia for iPhone</a>
         </div>
-      </section>
-
-      <!-- 4. See progress -->
-      <section class="band" id="progress">
-        <div class="container split">
-          <div class="split__copy">
-            <span class="eyebrow">See progress</span>
-            <h2 class="cut-hero split__title">Spot records and what you skip.</h2>
-            <p class="split__body">
-              Personal records are detected automatically as you log. Review training trends over time and open Balance to compare push against pull, squat against hinge, and how many days it has been since each muscle group was last trained.
-            </p>
-          </div>
-
-          <div class="split__media">
-            <div class="device">
-              <div class="device__screen">
-                <img
-                  src="assets/img/screen-balance.jpg"
-                  alt="VOLIA Balance screen showing 47 percent push against 53 percent pull, days since each muscle group was trained, and movement totals"
-                  loading="lazy"
-                  width="506"
-                  height="1100"
-                >
-              </div>
-            </div>
-          </div>
+        <div class="faq-list">
+          <details id="price" open>
+            <summary>What does Volia cost?</summary>
+            <p>Volia is free. Logging, programs, and plates work without an account.</p>
+          </details>
+          <details id="ecosystem">
+            <summary>Can I log sets from my Apple Watch?</summary>
+            <p>Yes. Start on iPhone, then log sets, track heart rate, and check your rest timer from your wrist.</p>
+          </details>
+          <details>
+            <summary>How do I train with a friend?</summary>
+            <p>Add each other with free accounts to share a split, visit a room, or start a head-to-head battle.</p>
+          </details>
+          <details>
+            <summary>Where does my workout log live?</summary>
+            <p>On your iPhone. Back up your log as JSON or export individual sets as a CSV.</p>
+          </details>
         </div>
-      </section>
-
-      <!-- 5. Earn plates (one room image) -->
-      <section class="band" id="plates">
-        <div class="container split split--reverse">
-          <div class="split__copy">
-            <span class="eyebrow">Earn plates</span>
-            <h2 class="cut-hero split__title">Every milestone goes on your bar.</h2>
-            <p class="split__body">
-              Plates live in your 3D room, where you choose which earned pairs sit on the bar. Rooms unlock by workout count or a personal record, starting with Night Deck at five workouts.
-            </p>
-
-            <ul class="detail-list">
-              <li>
-                <span><strong>First strength workout:</strong> First Lift plate</span>
-                <span class="detail-list__tag">2.5 KG</span>
-              </li>
-              <li>
-                <span><strong>Fifth strength workout:</strong> Cast Iron plate and Night Deck room</span>
-                <span class="detail-list__tag">5 KG</span>
-              </li>
-              <li>
-                <span><strong>Personal record session:</strong> Competition plate and Competition Platform</span>
-                <span class="detail-list__tag">20 KG</span>
-              </li>
-              <li>
-                <span><strong>A year of training:</strong> 52-week engraved year plate</span>
-                <span class="detail-list__tag">YEAR</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="split__media">
-            <div class="device">
-              <div class="device__screen">
-                <img
-                  src="assets/img/screen-rack.jpg"
-                  alt="VOLIA Your Bar 3D rack room showing 170 kg loaded on the barbell with earned plates in the tray below"
-                  loading="lazy"
-                  width="506"
-                  height="1100"
-                >
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 6. Friends -->
-      <section class="band" id="friends">
-        <div class="container split">
-          <div class="split__copy">
-            <span class="eyebrow">Friends</span>
-            <h2 class="cut-hero split__title">Train alone or bring a partner.</h2>
-            <p class="split__body">
-              Share workouts on the feed, challenge a friend to a one-on-one battle on lifted volume, workout count, or personal records, and visit a friend's room to tap any plate on their bar and see what earned it.
-            </p>
-            <p class="split__note">
-              Social features are optional and require a free account. Battle scores update after completed workouts.
-            </p>
-          </div>
-
-          <div class="split__media">
-            <div class="device">
-              <div class="device__screen">
-                <img
-                  src="assets/img/screen-compete.jpg"
-                  alt="VOLIA Social Compete screen showing a pending battle invite and active one-on-one battles with demo accounts"
-                  loading="lazy"
-                  width="506"
-                  height="1100"
-                >
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 7. Fits what you have -->
-      <section class="band" id="ecosystem">
-        <div class="container">
-          <div class="section-head">
-            <span class="eyebrow">Fits what you have</span>
-            <h2 class="cut-hero split__title">Built around iPhone, Watch, and Apple Health.</h2>
-          </div>
-
-          <div class="card-grid">
-            <article class="cut-card cut-corner">
-              <span class="cut-card__label">Apple Health</span>
-              <h3 class="cut-hero cut-card__title">Cardio alongside lifting</h3>
-              <p class="cut-card__body">
-                Cardio workouts recorded in Apple Health appear in VOLIA next to your strength week, with routes, splits, and heart rate when available.
-              </p>
-            </article>
-
-            <article class="cut-card cut-corner">
-              <span class="cut-card__label">Apple Watch</span>
-              <h3 class="cut-hero cut-card__title">Active session companion</h3>
-              <p class="cut-card__body">
-                During a workout started on your iPhone, your Watch tracks heart rate, displays your rest timer, and lets you complete sets from your wrist.
-              </p>
-            </article>
-
-            <article class="cut-card cut-corner">
-              <span class="cut-card__label">Lock Screen &amp; Home</span>
-              <h3 class="cut-hero cut-card__title">Widgets and live rest</h3>
-              <p class="cut-card__body">
-                Control your rest countdown from the Lock Screen or Dynamic Island, and keep your weekly strength and cardio progress on your Home Screen.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- 8. Price and privacy -->
-      <section class="band" id="price">
-        <div class="container">
-          <div class="section-head">
-            <span class="eyebrow">Price and privacy</span>
-            <h2 class="cut-hero split__title">Free to train. No account required.</h2>
-          </div>
-
-          <div class="card-grid card-grid--two">
-            <article class="cut-card cut-corner">
-              <span class="cut-card__label">Free</span>
-              <h3 class="cut-hero cut-card__title">No subscription. No ads.</h3>
-              <p class="cut-card__body">
-                Every core feature is unlocked from your first session: unlimited logging, programs, balance analytics, earned plates, and rooms.
-              </p>
-            </article>
-
-            <article class="cut-card cut-corner">
-              <span class="cut-card__label">On your device</span>
-              <h3 class="cut-hero cut-card__title">Your log stays local</h3>
-              <p class="cut-card__body">
-                Completed workouts are stored on your iPhone, with manual JSON backup and restore plus CSV export built in. Read the <a class="inline-link" href="privacy.html">privacy policy</a>.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- 9. Closing call to action -->
-      <section class="cta-band">
-        <div class="container">
-          <div class="cta-field cut-corner">
-            <svg class="cta-field__vmark" viewBox="132 285 758 457" fill="none" aria-hidden="true">
-              <polygon points="132,290 290,290 582,582 582,742 438,742 132,438" fill="#0B0D00"/>
-              <polygon points="735,285 890,285 890,437 735,592 582,592 582,437" fill="#0B0D00"/>
-            </svg>
-
-            <div class="cta-field__inner">
-              <div class="cta-field__copy">
-                <h2 class="cut-hero cta-field__title">Start your first workout.</h2>
-                <p class="cta-field__sub">
-                  Free on iPhone. Try one session without creating an account and earn your first plate.
-                </p>
-              </div>
-              <a class="btn btn--ink" href="https://apps.apple.com/app/id6754609707" target="_blank" rel="noopener">
-                Download VOLIA
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <div class="container footer__inner">
-        <a href="#top" class="brand" aria-label="VOLIA top">
-          <svg class="brand__mark" viewBox="132 285 758 457" fill="none" aria-hidden="true">
-            <polygon points="132,290 290,290 582,582 582,742 438,742 132,438" fill="#CCFF00"/>
-            <polygon points="735,285 890,285 890,437 735,592 582,592 582,437" fill="#CCFF00"/>
-          </svg>
-          <span class="brand__word">VOLIA</span>
-        </a>
-
-        <div class="footer__links">
-          <a href="https://apps.apple.com/app/id6754609707" target="_blank" rel="noopener">App Store</a>
-          <a href="privacy.html">Privacy Policy</a>
-          <a href="mailto:dimitar.g.mihaylov@icloud.com">Support</a>
-        </div>
-
-        <span class="footer__copy">&copy; 2026 VOLIA</span>
       </div>
-    </footer>
-  </div>
-
-  <script src="main.js" defer></script>
+    </section>
+  </main>
+  <footer class="colophon cut-surface">
+    <div class="wrap footer-row">
+      <a class="wordmark" href="#top" aria-label="Volia home"><svg aria-hidden="true"><use href="#v-mark"/></svg><img class="brand-lettering" src="assets/img/volia-wordmark.webp" width="300" height="99" alt=""></a>
+      <nav aria-label="Footer"><a href="privacy.html">Privacy policy</a><a href="mailto:dimitar.g.mihaylov@icloud.com">Support</a><a href="https://apps.apple.com/app/id6754609707">App Store</a></nav>
+      <small>© 2026 Volia</small>
+    </div>
+  </footer>
 </body>
 </html>

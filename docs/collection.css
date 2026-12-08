@@ -1,0 +1,389 @@
+.plate-shelf {
+  color: #f3f2ea;
+  padding-block: clamp(4rem, 8vw, 8rem);
+}
+
+.plate-shelf__intro {
+  margin-bottom: clamp(2rem, 4vw, 4rem);
+}
+
+.plate-shelf__intro h2, .plate-friends h3, .plate-dialog h3 {
+  margin: 0;
+  font-family: var(--display, "Barlow Condensed", sans-serif);
+  font-weight: 800;
+  line-height: .96;
+}
+
+.plate-shelf__intro h2 {
+  font-size: clamp(3rem, 6.7vw, 6.6rem);
+  letter-spacing: -.035em;
+}
+
+.plate-friends p, #plate-dialog-description {
+  margin: 0;
+  color: #b6b8af;
+  font: 400 1.15rem/1.45 var(--body, sans-serif);
+}
+
+.plate-shelf__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block: 1px solid #494b44;
+}
+
+.plate-shelf__list li + li { border-inline-start: 1px solid #353733; }
+
+.plate-specimen {
+  position: relative;
+  display: block;
+  padding: clamp(1.2rem, 2.2vw, 2.15rem);
+  color: inherit;
+  text-decoration: none;
+  cursor: zoom-in;
+}
+
+.plate-specimen:focus-visible, .plate-dialog :focus-visible {
+  outline: 2px solid var(--lime, #cf0);
+  outline-offset: -3px;
+}
+
+.plate-specimen__stage {
+  display: grid;
+  aspect-ratio: 1.18;
+  place-items: center;
+  isolation: isolate;
+  position: relative;
+}
+
+@keyframes settle-plate {
+  from { transform: translateY(16px); }
+  to { transform: none; }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .plate-specimen__stage {
+      animation: settle-plate 1s linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+.plate-specimen__stage::after {
+  content: "";
+  position: absolute;
+  inset: auto 17% 1%;
+  height: 7%;
+  background: radial-gradient(ellipse, #030403 10%, transparent 70%);
+  z-index: -1;
+}
+
+.plate-specimen__stage > img,
+.plate-specimen__stage > .plate-object {
+  display: block;
+  width: 79%;
+  height: auto;
+}
+
+.plate-specimen__stage {
+  --plate-yaw: -15deg;
+  --plate-pitch: 3deg;
+  --plate-roll: -8deg;
+}
+
+.plate-shelf__list li:nth-child(2) .plate-specimen__stage {
+  --plate-yaw: 12deg;
+  --plate-roll: 5deg;
+}
+
+.plate-shelf__list li:nth-child(3) .plate-specimen__stage { --plate-roll: -3deg; }
+
+.plate-specimen__info {
+  display: grid;
+  justify-items: start;
+  padding-top: clamp(1rem, 2vw, 1.8rem);
+  padding-right: 1.75rem;
+}
+
+.plate-specimen__weight {
+  font: 500 .81rem/1.25 var(--mono, monospace);
+  color: var(--lime, #cf0);
+  text-transform: uppercase;
+  letter-spacing: .07em;
+}
+
+.plate-specimen__name {
+  margin-block: .3rem .17rem;
+  font: 700 clamp(1.75rem, 3.25vw, 3.05rem)/1 var(--display, sans-serif);
+  letter-spacing: -.012em;
+}
+
+.plate-specimen__earned { color: #b6b8af; font: 400 1.08rem/1.4 var(--body, sans-serif); }
+
+.plate-specimen__inspect {
+  display: grid;
+  place-content: center;
+  color: #f3f2ea;
+  background: transparent;
+  border: 1px solid #666960;
+  border-radius: 50%;
+  font: 400 1.5rem/1 Arial, sans-serif;
+}
+
+.plate-specimen__inspect {
+  position: absolute;
+  right: clamp(1.1rem, 2.1vw, 2rem);
+  bottom: clamp(1.2rem, 2.4vw, 2.25rem);
+  width: 1.85rem;
+  height: 1.85rem;
+  transition: background-color .18s, border-color .18s, color .18s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .plate-specimen:hover .plate-specimen__inspect {
+    background-color: var(--lime, #cf0);
+    border-color: var(--lime, #cf0);
+    color: #111212;
+  }
+}
+
+.plate-friends {
+  display: grid;
+  grid-template-columns: minmax(12rem, .8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 6rem);
+  max-width: 62rem;
+  margin: clamp(2.5rem, 5.5vw, 5rem) auto 0;
+  scroll-margin-block-start: 6rem;
+}
+
+.plate-friends__room {
+  display: block;
+  justify-self: end;
+  width: min(100%, clamp(12rem, 24svh, 14rem));
+  height: auto;
+  aspect-ratio: 552 / 1200;
+  background: #080908;
+  border: 1px solid #444740;
+  border-radius: .9rem;
+}
+
+.plate-friends__room:focus-visible { outline: 2px solid var(--lime, #cf0); outline-offset: 4px; }
+.plate-friends h3 { margin-bottom: .55rem; font-size: clamp(2rem, 3.5vw, 3.5rem); letter-spacing: -.02em; }
+.plate-friends p { max-width: 38ch; }
+
+@media (max-width: 37rem) {
+  .plate-shelf__list { grid-template-columns: 1fr; }
+  .plate-shelf__list li + li { border-inline-start: 0; border-top: 1px solid #353733; }
+  .plate-specimen { display: grid; grid-template-columns: 35% minmax(0, 1fr) 1.55rem; align-items: center; gap: .8rem; padding: .95rem 0; }
+  .plate-specimen__stage { aspect-ratio: 1.07; }
+  .plate-specimen__stage > img, .plate-specimen__stage > .plate-object { width: 94%; }
+  .plate-specimen__info { padding: 0; }
+  .plate-specimen__inspect { position: static; width: 1.55rem; height: 1.55rem; font-size: 1.2rem; }
+}
+
+@media (max-width: 30rem) {
+  .plate-friends { grid-template-columns: 1fr; gap: 1.25rem; }
+  .plate-friends > div { grid-row: 1; }
+  .plate-friends__room { justify-self: center; }
+}
+
+.plate-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: #f3f2ea;
+  --surface-opacity: var(--inspection-cover, 1);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.plate-dialog::backdrop { background: transparent; }
+.plate-dialog::before, .plate-dialog::after { position: fixed; }
+html:has(.plate-dialog[open]) { overflow: hidden; }
+
+.plate-dialog__surface {
+  width: var(--wrap, min(91%, 80rem));
+  min-height: 100%;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: max(1.75rem, env(safe-area-inset-bottom));
+}
+
+.plate-dialog__header,
+.plate-dialog__tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.plate-dialog__header {
+  padding: max(1.15rem, env(safe-area-inset-top)) 0 1.15rem;
+  border-bottom: 1px solid #444740;
+  justify-content: flex-end;
+}
+
+.plate-dialog__weight,
+.plate-dialog__tools p {
+  margin: 0;
+  font: 500 .81rem/1.35 var(--mono, monospace);
+}
+
+.plate-dialog__weight {
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+
+.plate-dialog button {
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.plate-dialog__close {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  min-height: 2.75rem;
+  padding: 0 .4rem;
+  border: 0;
+  font-weight: 600;
+}
+
+.plate-dialog__close span { color: var(--lime, #cf0); font: 400 1.8rem/1 Arial, sans-serif; }
+
+.plate-dialog__layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(17rem, .8fr);
+  align-content: center;
+  align-items: center;
+  column-gap: clamp(2.5rem, 8vw, 8rem);
+  padding-block: 1.5rem;
+}
+
+.plate-dialog__viewer { min-width: 0; position: relative; z-index: 1; }
+
+.plate-dialog__art {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  height: clamp(18rem, 67svh, 42rem);
+  outline-offset: -3px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.plate-dialog__art[data-dragging] { cursor: grabbing; }
+
+.plate-dialog__art::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  bottom: 1%;
+  width: 63%;
+  height: 10%;
+  background: radial-gradient(ellipse, #030403 10%, transparent 70%);
+}
+
+.plate-dialog__objectbox {
+  width: min(91%, 60svh, 37rem);
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+.plate-dialog__objectbox > .plate-object,
+.plate-dialog__objectbox > .plate-object > img { display: block; width: 100%; }
+
+.plate-dialog__tools {
+  width: min(100%, 37rem);
+  min-height: 3.75rem;
+  margin: .5rem auto 0;
+  border-top: 1px solid #444740;
+}
+
+.plate-dialog__tools p { color: #b7baaf; }
+.plate-dialog__turns, .plate-dialog__picks { display: flex; }
+.plate-dialog__turns { gap: .25rem; }
+
+.plate-dialog__turns button {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  font: 400 1.75rem/1 Arial, sans-serif;
+}
+.plate-dialog__turns svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.plate-dialog__turns [data-turn="-1"] svg { transform: scaleX(-1); }
+
+.plate-dialog__body { min-width: 0; }
+.plate-dialog__weight { color: var(--lime, #cf0); }
+
+.plate-dialog h3 {
+  margin: .55rem 0 1.1rem;
+  font-size: clamp(3.2rem, 6.35vw, 6rem);
+  line-height: .9;
+  letter-spacing: -.035em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+#plate-dialog-description { max-width: 35ch; color: #d7d9d1; }
+
+.plate-dialog__picks { flex-wrap: wrap; gap: .4rem .8rem; margin-top: 1.5rem; border-top: 1px solid #444740; padding-top: .5rem; }
+.plate-dialog__picks button {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: 2.75rem;
+  padding: .38rem 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: #b7baaf;
+  font: 500 .95rem/1.25 var(--body, sans-serif);
+}
+.plate-dialog__picks img { width: 1.65rem; height: 1.65rem; }
+
+.plate-dialog__picks button[aria-pressed="true"] { border-color: var(--lime, #cf0); color: #fff; }
+.plate-dialog button:hover { color: var(--lime, #cf0); }
+
+/* Keep the plate opaque throughout its transfer. Only the surrounding
+   room and controls follow the same reversible progress value. */
+.plate-dialog__body,
+.plate-dialog__header,
+.plate-dialog__tools,
+.plate-dialog__art::after { opacity: var(--inspection-cover, 1); }
+
+.plate-dialog__objectbox { transform-origin: center; }
+.plate-dialog[data-closing] .plate-dialog__body { pointer-events: none; }
+
+@media (max-width: 46rem) {
+  .plate-dialog__surface { padding-bottom: max(.75rem, env(safe-area-inset-bottom)); }
+  .plate-dialog__header { padding-block: max(.35rem, env(safe-area-inset-top)) .35rem; }
+  .plate-dialog__layout { grid-template-columns: 1fr; gap: 1.1rem; padding-block: .5rem 1rem; }
+  .plate-dialog__art { height: clamp(12rem, 39svh, 25rem); }
+  .plate-dialog__objectbox { width: min(90%, 37svh, 24rem); }
+  .plate-dialog__tools { margin-top: .3rem; min-height: 2.875rem; }
+  .plate-dialog__body { width: min(100%, 37rem); margin: 0 auto; }
+  .plate-dialog h3 { margin: .4rem 0 .65rem; }
+  .plate-dialog__picks { gap: .4rem 1rem; margin-top: .85rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plate-specimen__inspect { transition: none; }
+}
